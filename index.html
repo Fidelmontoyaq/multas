@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documento A4 Editable</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#dcdcdc;
+    font-family:Arial, Helvetica, sans-serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:20px;
+}
+
+.controles{
+    background:#fff;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+
+.controles label{
+    font-weight:bold;
+    margin-right:10px;
+}
+
+.controles input{
+    padding:8px;
+    font-size:16px;
+    width:180px;
+}
+
+#acciones{
+    display:none;
+    margin-bottom:20px;
+}
+
+#acciones button{
+    padding:12px 25px;
+    margin:0 5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+#a4{
+    display:none;
+    position:relative;
+    width:210mm;
+    height:297mm;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 0 12px rgba(0,0,0,.25);
+}
+
+#fondo{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:1;
+}
+
+.numero{
+    position:absolute;
+
+    /* Ajusta la posición del número */
+    top:153px;
+    left:90px;
+
+    color:#455a6e;
+    font-size:17px;
+    font-weight:700;
+    font-family:Arial, Helvetica, sans-serif;
+
+    z-index:2;
+}
+
+/* Impresión */
+
+@page{
+    size:A4;
+    margin:0;
+}
+
+@media print{
+
+    html,
+    body{
+        margin:0;
+        padding:0;
+        width:210mm;
+        height:297mm;
+        background:#fff;
+    }
+
+    .controles,
+    #acciones{
+        display:none !important;
+    }
+
+    #a4{
+        display:block !important;
+        box-shadow:none;
+        margin:0;
+    }
+
+    #fondo{
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="controles">
+
+    <label>Número (8 dígitos):</label>
+
+    <input
+        type="text"
+        id="inputNumero"
+        maxlength="8"
+        placeholder="00000000">
+
+</div>
+
+<div id="acciones">
+
+    <button id="btnMostrar">
+        Mostrar
+    </button>
+
+    <button id="btnImprimir">
+        Imprimir
+    </button>
+
+</div>
+
+<div id="a4">
+
+    <img
+        id="fondo"
+        src="https://i.ibb.co/gMxv2VTx/documento-editado-1785037097292-page-0001.jpg"
+        alt="Documento">
+
+    <div id="numero" class="numero"></div>
+
+</div>
+
+<script>
+
+const inputNumero = document.getElementById("inputNumero");
+const numero = document.getElementById("numero");
+
+const acciones = document.getElementById("acciones");
+const a4 = document.getElementById("a4");
+
+const btnMostrar = document.getElementById("btnMostrar");
+const btnImprimir = document.getElementById("btnImprimir");
+
+let documentoVisible = false;
+
+inputNumero.addEventListener("input", function(){
+
+    let valor = this.value
+        .replace(/\D/g,'')
+        .substring(0,8);
+
+    this.value = valor;
+
+    numero.textContent = valor;
+
+    if(valor.length === 8){
+
+        acciones.style.display = "block";
+
+    }else{
+
+        acciones.style.display = "none";
+        a4.style.display = "none";
+        documentoVisible = false;
+
+    }
+
+});
+
+btnMostrar.addEventListener("click", function(){
+
+    if(inputNumero.value.length !== 8){
+        return;
+    }
+
+    a4.style.display = "block";
+    documentoVisible = true;
+
+});
+
+btnImprimir.addEventListener("click", function(){
+
+    if(inputNumero.value.length !== 8){
+
+        alert("Debe ingresar exactamente 8 dígitos.");
+        return;
+
+    }
+
+    if(!documentoVisible){
+
+        alert("Primero presione el botón Mostrar.");
+        return;
+
+    }
+
+    window.print();
+
+});
+
+</script>
+
+</body>
+</html>
